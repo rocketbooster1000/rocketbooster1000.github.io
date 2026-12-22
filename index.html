@@ -1,48 +1,215 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>rocketbooster1000 </title>
-        <link rel="stylesheet" href="style.css" />
-    </head>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jason Guo | Engineering Portfolio</title>
+  <meta name="description" content="Jason Guo’s engineering portfolio, including FIRST robotics, a forklift alert wristband, computational protein design research at the University of Utah, and a résumé.">
+</head>
+<body>
+  <header>
+    <h1>Jason Guo</h1>
+    <nav aria-label="Main">
+      <a href="#about">About me</a> ·
+      <a href="#projects">Projects</a> ·
+      <a href="#research">Research</a> ·
+      <a href="Jason-Guo-Resume.pdf">Résumé (PDF)</a> ·
+      <a href="#contact">Contact me</a>
+    </nav>
+  </header>
 
-    <body>
-        <div class = "topnav">
-            <a class = "current" href="index.html"><img src="imgs/pi.jpg" style = "width:50px;height:auto"></a>
-            <a href="hello.html">hello</a>
-            <a href="mellow.html">mellow</a>
-        </div>
+  <main>
+    <section id="about">
+      <h2>About me</h2>
+      <p>
+        I’m a Duke University student majoring in Electrical and Computer Engineering and Biomedical Engineering.
+        I expect to graduate in May 2030.
+      </p>
+      <p>
+        While attending West High School in Salt Lake City, I wrote software for two FIRST robotics teams
+        and studied protein design at the University of Utah.
+        I also build tools for musicians and swimmers.
+      </p>
+      <p><a href="Jason-Guo-Resume.pdf" download>Download my résumé (PDF)</a></p>
+    </section>
 
-        <div class = "homeImage">
-            <img src="imgs/homeBackground.jpg" style="width:1540px;height:auto">
-        </div>
-        
-        <div style="padding:600px 500px 0px 400px"></div>
-        <div class="home underneath">
-            <div>
-                <div><h1>hello!</h1></div>
-                <div>
-                    <p>welcome to rocketbooster1000's unfinished website!
-                        since this is an ongoing project there isn't too much content to be noteworthy of but feel free to explore!
-                        <br>
-                        <br>
-                        You can usually find me at a pool, behind the keyboard programming, playing video games, 
-                        or slowly rotting away looking at FIRST Robotics Competition content.
-                    </p>
-                </div>
-            </div>
-        </div>
-        
-        
-        <div class = "footer">
-            <div class = "logoBar">
-                <div><a href = "https://github.com/rocketbooster1000"><img src="imgs/logosvg/github.svg" style="width:50px;height:auto"></a></div>
-                <div><a href = "https://www.youtube.com/channel/UCSRDfIOisyPzinLcBvGyxlw"><img src="imgs/logosvg/YouTube_light_icon_(2017).svg.png" style="width:50px;height:auto"></a></div>
-                <div><a href = "https://instagram.com/rocketbooster1000/"><img src="imgs/logosvg/instagram.svg" style = "width:50px;height:auto"></a></div>
-                <div><a href = "chadpowers444@gmail.com"><img src="imgs/logosvg/envelope-regular.svg" style = "width:50px;height:auto"></a></div>
-                <div><a href = "rocketbooster1000.github.io"><img src = "imgs/pi.jpg" style = "width:50px;height:auto"></a></div>
-            </div>
-        </div>
+    <section id="projects">
+      <h2>Projects</h2>
 
+      <article id="awarely">
+        <h3>EGR Forklift Awareness (Awarely)</h3>
+        <p>
+          A forklift’s boom can block the operator’s view, and construction noise can drown out a warning beep.
+          In Duke’s EGR 101 course, my team built Awarely, a prototype that lets operators feel how close an obstacle is.
+        </p>
+        <p>
+          My main contribution was Awarely Alert, a wristband that uses an ESP32-C3 to turn distance readings
+          from our Sense module into vibrations. The closer the obstacle, the faster and stronger the pulses.
+          Operators can adjust the alert range and view the camera feed on our Hub dashboard.
+        </p>
+        <p>
+          We asked volunteers to rate how noticeable the alert was while they worked on another task.
+          The average score was 3.15 out of 5, below our target of 4. I’d make the vibration stronger in the next version.
+        </p>
+        <p>
+          <a href="https://github.com/rocketbooster1000/Awarely-Alert">Wristband code</a> ·
+          <a href="https://github.com/rocketbooster1000/EGRForkliftAwareness">Dashboard and sensor code</a> ·
+          <a href="https://cad.onshape.com/documents/9686137d5faf98b431c2a3b0/w/1a4618a9b399d1a904cb0030/e/5cbeaf63b9e8c1fd1606ea50">Enclosure CAD</a>
+        </p>
+      </article>
 
-    </body>
+      <article id="ftc">
+        <h3>FIRST Tech Challenge 25678 — Disconnect</h3>
+        <p>
+          I co-founded Disconnect, a two-person team that captained the winning alliance at the
+          <a href="https://ftc-events.firstinspires.org/2025/team/25678">2026 Utah Championship</a>.
+          As software lead for DECODE, I automated aiming so our single driver could focus on collecting game pieces.
+        </p>
+        <ul>
+          <li>
+            I used goBILDA Pinpoint odometry for field-centric driving and a PID loop to hold the robot’s heading.
+          </li>
+          <li>
+            I built a 12-shot autonomous routine in Pedro Pathing and mirrored its Bézier curves for the opposite alliance.
+          </li>
+          <li>
+            I calculated the angle to the goal from the off-center shooter. With 385° of turret travel, some directions had two valid angles.
+            My <a href="https://github.com/Disconnect-25678/Decode/blob/master/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystem/shooter/Turret.java">turret code</a>
+            picked the shorter turn within the mechanical limits.
+          </li>
+          <li>
+            I interpolated between test shots to set the hood angle and flywheel speed for each distance.
+            A finite state machine coordinated aiming, spin-up, and feeding.
+          </li>
+        </ul>
+        <p>
+          <a href="https://cad.onshape.com/documents/5af30c1c5e7bbe60dc5c0339/w/f1eaddb68d9d3ea88af2b285/e/78f9f6a396ee3b63dddf1b98">2026 FTC robot CAD</a> ·
+          <a href="https://github.com/Disconnect-25678/Decode">2026 FTC robot code</a>
+        </p>
+      </article>
+
+      <article id="frc">
+        <h3>FIRST Robotics Competition 3006 — Red Rock Robotics</h3>
+        <p>
+          I captained Red Rock Robotics and developed aiming algorithms for our 2026 REBUILT robot.
+          We won the Utah Regional and the <a href="https://frc-events.firstinspires.org/2026/team/3006">Archimedes Division at the FIRST Championship</a>.
+        </p>
+
+        <h4>Shooting on the move</h4>
+        <p>
+          When the robot drives right, the ball carries that sideways velocity with it.
+          How far left should the turret aim to compensate?
+        </p>
+        <p>
+          I combined the robot’s driving velocity with the tangential velocity of its off-center shooter as it turned.
+          To find the aim point, I subtracted that combined velocity times the estimated flight time from the hub’s position.
+          Shifting the aim point changes the range, which changes the flight time.
+        </p>
+        <p>
+          I used the <a href="https://github.com/Red-Rock-Robotics-3006/FRC2026/blob/main/src/main/java/frc/robot/subsystems/shooter/autoaim/SOTMCalcs.java">secant method</a>
+          to find the flight time that matched the corrected range. My auto-aim code then interpolated between entries in the
+          <a href="https://github.com/Red-Rock-Robotics-3006/FRC2026/blob/main/src/main/java/frc/robot/subsystems/shooter/autoaim/HubInterpolatingTable.java">shot table</a>
+          to set the hood angle and flywheel RPM.
+        </p>
+
+        <h4>Turret calibration and control</h4>
+        <p>
+          The turret could turn more than one revolution. I used two absolute encoders driven by 15- and 16-tooth gears.
+          Their readings repeat together only after 240 teeth.
+          I used the <a href="https://github.com/Red-Rock-Robotics-3006/FRC2026/blob/main/src/main/java/frc/robot/subsystems/shooter/Turret.java">Chinese remainder theorem</a>
+          to recover the turret’s angle at startup. My wraparound logic chose the shortest turn that kept the cables within their travel limits.
+        </p>
+        <p>
+          I built a <a href="https://github.com/Red-Rock-Robotics-3006/FRC2026/blob/main/src/main/java/frc/robot/subsystems/Superstructure.java">finite state machine</a>
+          to coordinate tracking and shooting. Before feeding a ball, it checked that the turret and hood were on target
+          and the flywheels were up to speed.
+        </p>
+        <p>
+          <a href="https://cad.onshape.com/documents/27151770c0b2970eae355e61/w/9bda51447f67650daa8749d5/e/1452fe9e6a46e29ce6f0183b">2026 FRC robot CAD</a> ·
+          <a href="https://github.com/Red-Rock-Robotics-3006/FRC2026">2026 FRC robot code</a>
+        </p>
+      </article>
+
+      <section id="other-projects">
+        <h3>Other projects</h3>
+
+        <article id="birds-eye-view">
+          <h4>Bird’s Eye View</h4>
+          <p>
+            I used Python and OpenCV to give an FRC driver a single overhead view from four fisheye cameras.
+            I corrected lens distortion, projected each view onto the floor around the robot, and blended the overlaps.
+            Blind spots stay black.
+          </p>
+          <p><a href="https://github.com/rocketbooster1000/BirdsEyeView">Bird’s Eye View on GitHub</a></p>
+        </article>
+
+        <article id="volti">
+          <h4>Volti</h4>
+          <p>
+            Volti lets musicians turn pages of a PDF score with a small head turn while keeping both hands on their instrument.
+            I used on-device face tracking, with eye and nose landmarks as a fallback to estimate head angle.
+            Volti waits for the musician to face forward again to prevent double turns.
+          </p>
+          <p><a href="https://github.com/rocketbooster1000/Volti">Volti on GitHub</a></p>
+        </article>
+
+        <article id="swimming-workout-organizer">
+          <h4>SwimmingWorkoutOrganizer</h4>
+          <p>
+            I built a workout planner for swimmers and coaches. Its recursive parser handles nested sets,
+            so three rounds of four 50-yard swims and one 100-yard swim count as 900 yards.
+          </p>
+          <ol>
+            <li>
+              The <a href="https://github.com/rocketbooster1000/SwimmingWorkoutOrganizer">original Java desktop app</a>
+              lets users build workouts, save them locally, and track training volume over a season.
+            </li>
+            <li>
+              I ported it to the web as <a href="https://github.com/rocketbooster1000/swimming-workout-organizer">Lanes</a>
+              using React, TypeScript, and JavaScript. It calculates total distance and workout time, including rest intervals.
+            </li>
+          </ol>
+        </article>
+      </section>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <p>
+        From July 2024 to November 2025, I worked as a student researcher in
+        Dr. Erhu Cao’s lab at the University of Utah.
+      </p>
+
+      <h3>Designing proteins to bind to NKCC2</h3>
+      <p>
+        I explored whether AI could design proteins that bind to a specific region of NKCC2,
+        a kidney transporter I studied as a potential target for treating high blood pressure.
+      </p>
+      <p>
+        I used RFdiffusion and ProteinMPNN to generate more than 1,000 candidate designs.
+        I used AlphaFold2 to predict how the proteins would fold and compared those predictions with my original designs.
+        The most promising models had two helices at the binding site. I selected 30 candidates for future lab testing.
+      </p>
+      <p>
+        <a href="https://drive.google.com/file/d/1uOQU_h5iJgsXcOCKMVN6RDEQhjIkJUil/view?usp=drive_link">Read my NKCC2 research paper (PDF)</a> ·
+        <a href="https://github.com/rocketbooster1000/NKCC2">NKCC2 code on GitHub</a>
+      </p>
+
+      <h3>Comparing human and fruit fly proteins</h3>
+      <p>
+        In a separate project, I used Biopython and BLAST to screen more than 6,000 protein domains
+        in fruit flies for similarities to regions of the human PKD1 protein.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact me</h2>
+      <p>
+        <a href="mailto:guojason509@gmail.com">guojason509@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/jason-guo-52b361304">LinkedIn</a> ·
+        <a href="https://github.com/rocketbooster1000">GitHub</a>
+      </p>
+    </section>
+  </main>
+</body>
 </html>
